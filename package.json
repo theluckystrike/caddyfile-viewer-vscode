@@ -1,0 +1,320 @@
+{
+  "name": "zovo-caddyfile-viewer",
+  "displayName": "Caddyfile Route & TLS Viewer",
+  "description": "Inspect Caddyfile, *.caddy and *.caddyfile configs in VS Code: site blocks, reverse-proxy routes, TLS posture and static security checks, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F4C5C",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/caddyfile-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/caddyfile-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/caddyfile-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "caddy",
+    "caddyfile",
+    "reverse-proxy",
+    "tls",
+    "https",
+    "networking",
+    "devops",
+    "security"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-caddy.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-caddy.viewer",
+        "displayName": "Caddyfile Route & TLS Viewer",
+        "selector": [
+          {
+            "filenamePattern": "Caddyfile"
+          },
+          {
+            "filenamePattern": "*.Caddyfile"
+          },
+          {
+            "filenamePattern": "*.caddyfile"
+          },
+          {
+            "filenamePattern": "*.caddy"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoCaddy.openWith",
+        "title": "Open in Caddyfile Route & TLS Viewer",
+        "category": "Caddyfile Route & TLS Viewer",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "zovoCaddy.openSample",
+        "title": "Open the Sample Caddyfile",
+        "category": "Caddyfile Route & TLS Viewer"
+      },
+      {
+        "command": "zovoCaddy.openWalkthrough",
+        "title": "Get Started",
+        "category": "Caddyfile Route & TLS Viewer"
+      },
+      {
+        "command": "zovoCaddy.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Caddyfile Route & TLS Viewer"
+      },
+      {
+        "command": "zovoCaddy.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Caddyfile Route & TLS Viewer"
+      },
+      {
+        "command": "zovoCaddy.auditSecurity",
+        "title": "Audit Caddyfile TLS and proxy security (Pro, 1 free try)",
+        "category": "Caddyfile Route & TLS Viewer"
+      },
+      {
+        "command": "zovoCaddy.diffConfigs",
+        "title": "Compare two Caddyfile configs (Pro, 1 free try)",
+        "category": "Caddyfile Route & TLS Viewer"
+      },
+      {
+        "command": "zovoCaddy.exportRouteMap",
+        "title": "Export route map and proxy inventory (Pro, 1 free try)",
+        "category": "Caddyfile Route & TLS Viewer"
+      },
+      {
+        "command": "zovoCaddy.zovoPro.auditSecurity",
+        "title": "Zovo Pro: Audit Caddyfile TLS and proxy security"
+      },
+      {
+        "command": "zovoCaddy.zovoPro.diffConfigs",
+        "title": "Zovo Pro: Compare two Caddyfile configs"
+      },
+      {
+        "command": "zovoCaddy.zovoPro.exportRouteMap",
+        "title": "Zovo Pro: Export route map and proxy inventory"
+      },
+      {
+        "command": "zovoCaddy.zovoTitle.auditSecurity",
+        "title": "Zovo Pro: Audit Caddyfile TLS and proxy security"
+      },
+      {
+        "command": "zovoCaddy.zovoTitle.diffConfigs",
+        "title": "Zovo Pro: Compare two Caddyfile configs"
+      },
+      {
+        "command": "zovoCaddy.zovoTitle.exportRouteMap",
+        "title": "Zovo Pro: Export route map and proxy inventory"
+      },
+      {
+        "command": "zovoCaddy.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCaddy.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCaddy.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCaddy.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCaddy.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCaddy.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoCaddy.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoCaddy.zovoTitle.auditSecurity",
+          "when": "activeCustomEditorId == 'zovo-caddy.viewer' && config.zovoCaddy.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoCaddy.zovoTitle.diffConfigs",
+          "when": "activeCustomEditorId == 'zovo-caddy.viewer' && config.zovoCaddy.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoCaddy.zovoTitle.exportRouteMap",
+          "when": "activeCustomEditorId == 'zovo-caddy.viewer' && config.zovoCaddy.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoCaddy.openWith",
+          "when": "resourceFilename =~ /^(Caddyfile|.*\\.(caddy|caddyfile))$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoCaddy.zovoPro.auditSecurity",
+          "when": "resourceFilename =~ /^(Caddyfile|.*\\.(caddy|caddyfile))$/i && !explorerResourceIsFolder && config.zovoCaddy.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoCaddy.zovoPro.diffConfigs",
+          "when": "resourceFilename =~ /^(Caddyfile|.*\\.(caddy|caddyfile))$/i && !explorerResourceIsFolder && config.zovoCaddy.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoCaddy.zovoPro.exportRouteMap",
+          "when": "resourceFilename =~ /^(Caddyfile|.*\\.(caddy|caddyfile))$/i && !explorerResourceIsFolder && config.zovoCaddy.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoCaddy.auditSecurity",
+          "when": "config.zovoCaddy.showProTools"
+        },
+        {
+          "command": "zovoCaddy.diffConfigs",
+          "when": "config.zovoCaddy.showProTools"
+        },
+        {
+          "command": "zovoCaddy.exportRouteMap",
+          "when": "config.zovoCaddy.showProTools"
+        },
+        {
+          "command": "zovoCaddy.zovoPro.auditSecurity",
+          "when": "false"
+        },
+        {
+          "command": "zovoCaddy.zovoPro.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoCaddy.zovoPro.exportRouteMap",
+          "when": "false"
+        },
+        {
+          "command": "zovoCaddy.zovoTitle.auditSecurity",
+          "when": "false"
+        },
+        {
+          "command": "zovoCaddy.zovoTitle.diffConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoCaddy.zovoTitle.exportRouteMap",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Caddyfile Route & TLS Viewer",
+      "properties": {
+        "zovoCaddy.maxFileMB": {
+          "type": "number",
+          "default": 8,
+          "minimum": 1,
+          "maximum": 64,
+          "description": "Files up to this size open in Caddyfile Route & TLS Viewer."
+        },
+        "zovoCaddy.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Site blocks, matchers and proxy routes shown on one page."
+        },
+        "zovoCaddy.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (TLS security audit, Caddyfile diff and route map export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoCaddy.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Caddyfiles open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoCaddy.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.caddyview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoCaddy.start",
+        "title": "Get started with Caddyfile Route & TLS Viewer",
+        "description": "Inspect Caddyfile, *.caddy and *.caddyfile configs in VS Code: site blocks, reverse-proxy routes, TLS posture and static security findings, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Caddyfile",
+            "description": "Click any Caddyfile, *.caddy or *.caddyfile file in the Explorer, or run Open in Caddyfile Route & TLS Viewer.\n[Open the sample Caddyfile](command:zovoCaddy.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Caddyfile open in the viewer showing site blocks, reverse-proxy routes, TLS posture and static security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoCaddy.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}

@@ -1,0 +1,11 @@
+{
+	email ops@example.com
+	admin off
+}
+
+app.example.com {
+	encode gzip zstd
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	header X-Content-Type-Options "nosniff"
+	reverse_proxy localhost:8080
+}

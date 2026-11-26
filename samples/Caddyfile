@@ -1,0 +1,35 @@
+{
+	email ops@example.com
+	auto_https off
+	admin 0.0.0.0:2019
+}
+
+(cors_all) {
+	header Access-Control-Allow-Origin *
+}
+
+api.example.com {
+	tls internal
+	import cors_all
+
+	@v1 path /v1/*
+	handle @v1 {
+		reverse_proxy https://backend-a:8443 https://backend-b:8443 {
+			transport http {
+				tls_insecure_skip_verify
+			}
+		}
+	}
+
+	handle {
+		reverse_proxy localhost:8080
+	}
+}
+
+app.example.com {
+	encode gzip zstd
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	header X-Content-Type-Options "nosniff"
+	root * /srv/app
+	file_server
+}
